@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Biblioteca da Meia-Noite - Espaço de Estudos</title>
+    <!-- Fontes elegantes e mágicas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --wood-color: #2b1810;
+            --wood-light: #42281d;
+            --bg-dark: #090b0e;
+            --magic-green: rgba(58, 222, 161, 0.15);
+            --neon-green: #3adea1;
+            --neon-glow: 0 0 15px rgba(58, 222, 161, 0.6);
+            --gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 1.5px, transparent 40px);
+            background-size: 350px 350px, 250px 250px;
+            background-position: 0 0, 130px 270px;
+            color: #e2e8f0;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-bottom: 160px;
+        }
+
+        .envelope-container {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .envelope-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(58, 222, 161, 0.3);
+            color: var(--neon-green);
+            padding: 10px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .envelope-btn:hover {
+            background: var(--magic-green);
+            transform: scale(1.05);
+            box-shadow: var(--neon-glow);
+        }
+
+        .clock-container {
+            margin-top: 40px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .digital-clock {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 3.5rem;
+            color: var(--neon-green);
+            text-shadow: var(--neon-glow);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(58, 222, 161, 0.3);
+            display: inline-block;
+            letter-spacing: 3px;
+        }
+
+        .library-subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #94a3b8;
+            margin-top: 15px;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .bookshelf-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .shelf {
+            position: relative;
+            padding-bottom: 24px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: flex-end;
+            min-height: 270px;
+        }
+
+        .shelf-wood {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--wood-light), var(--wood-color));
+            border-radius: 4px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+            border-bottom: 3px solid #140b08;
+            z-index: 5;
+        }
+
+        .shelf-shadow {
+            position: absolute;
+            bottom: -18px;
+            left: 2%;
+            width: 96%;
+            height: 18px;
+            background: rgba(0, 0, 0, 0.7);
+            filter: blur(10px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .book {
+            position: relative;
+            width: 9%;
+            min-width: 50px;
+            max-width: 85px;
+            border-radius: 5px 5px 2px 2px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-origin: bottom center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5px;
+            box-shadow: 
+                inset -4px 0 6px rgba(0,0,0,0.3), 
+                inset 3px 0 6px rgba(255,255,255,0.1),
+                6px 0 12px rgba(0, 0, 0, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(0,0,0,0.4);
+        }
+
+        .book:hover {
+            transform: translateY(-15px);
+            filter: brightness(1.15);
+            z-index: 15;
+            box-shadow: 0 10px 20px rgba(58, 222, 161, 0.3), inset -3px 0 5px rgba(0,0,0,0.15);
+        }
+
+        .book.active {
+            transform: translateY(-38px) scale(1.06);
+            z-index: 25;
+            animation: active-glow 2.5s infinite alternate;
+            border-top: 3px solid var(--neon-green);
+        }
+
+        @keyframes active-glow {
+            from { box-shadow: 0 15px 25px rgba(58, 222, 161, 0.4), inset -4px 0 6px rgba(0,0,0,0.25); }
+            to { box-shadow: 0 25px 45px rgba(58, 222, 161, 0.8), inset -4px 0 6px rgba(0,0,0,0.25); }
+        }
+
+        .book::before, .book::after {
+            content: '';
+            position: absolute;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.6;
+        }
+
+        .book::before { top: 10px; }
+        .book::after { bottom: 10px; }
+
+        .book-symbol {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+            user-select: none;
+            transition: transform 0.3s;
+        }
+
+        .book:hover .book-symbol { transform: scale(1.15); }
+
+        .book-spine-lines {
+            width: 2px;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 5px 0;
+        }
+
+        .g1 { background-color: #173021; height: 215px; }
+        .g2 { background-color: #274530; height: 235px; }
+        .g3 { background-color: #1c2a1f; height: 200px; }
+        .g4 { background-color: #35543c; height: 225px; }
+        .g5 { background-color: #293f2f; height: 245px; }
+        .g6 { background-color: #112115; height: 205px; }
+        .g7 { background-color: #406148; height: 210px; }
+        .g8 { background-color: #1a3521; height: 230px; }
+        .g9 { background-color: #253d2b; height: 195px; }
+        .g10 { background-color: #0d1c11; height: 240px; }
+        .g11 { background-color: #314b38; height: 220px; }
+        .g12 { background-color: #1f3525; height: 250px; }
+
+        .book-flashcards {
+            background-color: #1a162b;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset -3px 0 5px rgba(0,0,0,0.5), 5px 0 12px rgba(0,0,0,0.6);
+            height: 240px;
+            width: 10%;
+        }
+
+        /* --- PLAYER IFRAME FIXO NO RODAPÉ --- */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: rgba(9, 11, 14, 0.98);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(58, 222, 161, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 25px;
+            z-index: 100;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+            gap: 15px;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .player-current-symbol {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(58, 222, 161, 0.25);
+            color: var(--neon-green);
+        }
+
+        .player-track-details h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            margin-bottom: 2px;
+        }
+
+        .player-track-details p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .drive-iframe-container {
+            flex-grow: 1;
+            max-width: 500px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .drive-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s ease; z-index: 200;
+        }
+
+        .modal.open { opacity: 1; pointer-events: auto; }
+
+        .modal-content {
+            background: #111418;
+            border: 2px solid rgba(58, 222, 161, 0.2);
+            width: 90%; max-width: 550px; border-radius: 16px;
+            padding: 30px; position: relative;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .close-modal-btn {
+            background: #1e1e1e; border: 1px solid #444; color: #cbd5e1;
+            padding: 10px 25px; border-radius: 8px; cursor: pointer;
+            font-family: 'Cinzel', serif; font-size: 0.85rem; align-self: center;
+        }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 220px; }
+            .player-bar { flex-direction: column; height: 180px; padding: 10px; }
+            .drive-iframe-container { width: 100%; height: 90px; }
+            .digital-clock { font-size: 2.3rem; }
+            .book { width: 20%; min-width: 60px; }
+            .g1{height:160px;}.g2{height:175px;}.g3{height:150px;}.g4{height:170px;}.g5{height:180px;}.g6{height:155px;}.g7{height:162px;}.g8{height:172px;}.g9{height:148px;}.g10{height:178px;}.g11{height:166px;}.g12{height:182px;}.book-flashcards{height:176px;width:20%;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container">
+        <button class="envelope-btn" onclick="openBirthdayModal()">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>Sua Carta</span>
+        </button>
+    </div>
+
+    <div class="clock-container">
+        <div class="digital-clock" id="clock">00:00</div>
+        <p class="library-subtitle">
+            "Basta clicar em um livro para começar a tocar."
+        </p>
+    </div>
+
+    <div class="bookshelf-container" id="shelf-container"></div>
+
+    <!-- PLAYER FIXO COM IFRAME DO DRIVE -->
+    <div class="player-bar">
+        <div class="player-info">
+            <div class="player-current-symbol" id="player-current-symbol">🍃</div>
+            <div class="player-track-details">
+                <h4 id="player-track-title">Escolha um livro</h4>
+                <p id="player-track-desc">Clique para carregar o player do Drive</p>
+            </div>
+        </div>
+
+        <div class="drive-iframe-container">
+            <iframe id="drive-player" src="" allow="autoplay"></iframe>
+        </div>
+    </div>
+
+    <!-- MODAL CARTA DE ANIVERSÁRIO -->
+    <div class="modal" id="birthday-modal">
+        <div class="modal-content">
+            <h3 style="text-align: center; color: var(--gold); font-family: 'Cinzel', serif;">Feliz Aniversário! 🎉</h3>
+            <p style="text-align: center; font-style: italic; color: #94a3b8;">De: Dudu | Para: xxxx</p>
+            <p style="white-space: pre-line; line-height: 1.6; color: #cbd5e1; font-style: italic;">
+                curioso
+            </p>
+            <button class="close-modal-btn" onclick="closeBirthdayModal()">Guardar no Coração</button>
+        </div>
+    </div>
+
+    <script>
+        const booksData = [
+            { id: '10iXX9eQ-Mz2PA3dI45wTQYEllBb6Ii8V', sym: '🍃', name: 'Studio Ghibli', desc: 'Melodias mágicas', class: 'g1' },
+            { id: '1jUi7PsJ3TcomGwIWR5DetyDslcKTWeCG', sym: '🗡️', name: 'Zelda', desc: 'Sons de Hyrule', class: 'g2' },
+            { id: '1Ql6ebV8Ar5EoncVH0uqKPM4DFjyGgOwS', sym: '🐠', name: 'Fundo do Mar', desc: 'Profundidades marítimas', class: 'g3' },
+            { id: '1xqtgo14quXYi_5tNj27_7dBOh23YLlRf', sym: '🏖️', name: 'Praia', desc: 'Ondas suaves', class: 'g4' },
+            { id: '1myfbDHgv8lqsQLsKuP-YqPtt6D467vZf', sym: '🐸', name: 'A Princesa e o Sapo', desc: 'Ritmo festivo Disney', class: 'g5' },
+            { id: '10_9QpCtrUj1Mjs_Dg1HVsBye9I3rPY9W', sym: '🤎', name: 'Ruído Marrom', desc: 'Foco profundo', class: 'g6' },
+            { id: '1qHR2t9Fx2ek7WMBCwOOgdI4rI_HbuV7v', sym: '📚', name: 'Biblioteca', desc: 'Páginas virando', class: 'g7' },
+            { id: '1TgocwXX7989ObQgjADiX427YU-sx7vIS', sym: '❄️', name: 'Frozen', desc: 'Sons congelantes', class: 'g8' },
+            { id: '1axHAfSc4mllAYONSYOyn7bXhzOlPe4cC', sym: '🌺', name: 'Moana', desc: 'Energia pacífica', class: 'g9' },
+            { id: '1RCYQLpJFZN38T18nQHuId6uydGWus9X5', sym: '🪽', name: 'Attack on Titan', desc: 'Foco épico', class: 'g10' },
+            { id: '1ZRwGK0EV5o8mRS2KVUf5T7EqxaZqSyiM', sym: '🌸', name: 'Spring Day - BTS', desc: 'Nostalgia acolhedora', class: 'g11' },
+            { id: '1aGjq5bseAqj3ZNLfoKk-AnOG9eP62xwV', sym: '🩶', name: 'Blue & Grey - BTS', desc: 'Melancolia confortável', class: 'g12' },
+            { id: '1IY7gKeDlsO3nwkUCLDWpLBi6GQbjPcei', sym: '✨', name: 'Disney Collection', desc: 'Magia dos filmes', class: 'g1' },
+            { id: '1H7bva5aY32Ze7FSfo1zgy2yu8RhIf0RA', sym: '🔥', name: 'Lareira', desc: 'Madeira estalando', class: 'g3' },
+            { id: '1rYVGWNrOJucBTf9Bv79lW9hGKNzfAtg8', sym: '🤍', name: 'Ruído Branco', desc: 'Isolamento acústico', class: 'g5' },
+            { id: '1Wmj4VjcoY0Fq5IgYgbg3wxQdTKn-Okfw', sym: '🌧️', name: 'Chuva', desc: 'Gotas aconchegantes', class: 'g2' },
+            { id: '1SW7AcTKZoAWjscoRFC6EqpOZCzyP_Tjb', sym: '☕', name: 'Cafeteria', desc: 'Murmúrios e xícaras', class: 'g6' },
+            { id: '1bvL2DMQDwFNyk5p5S7L_YAt5qxHG0MfL', sym: '🌲', name: 'Floresta', desc: 'Vento nas folhas', class: 'g4' },
+            { id: '17A_ep0TfE2yW9_hxIhg__pF2mUitMspy', sym: '🦉', name: 'Harry Potter', desc: 'Feitiço de foco', class: 'g8' },
+            { id: '1JXcayDB6bgjp6hfYJaFLYIhiqSVxgP-s', sym: '👹', name: 'Jujutsu Kaisen', desc: 'Batida imersiva', class: 'g7' },
+            { id: '19D2-I3P6vKjEnLbMQz2b1ryWNP3XLR85', sym: '🐶', name: 'Snoopy Jazz', desc: 'Piano reconfortante', class: 'g9' },
+            { id: '1Q4_9KFeU-lSCCtAtpaHdebk1Sd1PeAdi', sym: '🏍️', name: 'Tokyo Revengers', desc: 'Batidas dinâmicas', class: 'g11' },
+            { id: '1y4Gj5k_9UAIXGPS_OaS8C0p2MAq2aszi', sym: '🗣️', name: 'Pessoas Falando', desc: 'Ambiente de cafeteria', class: 'g10' }
+        ];
+
+        let activeBookElement = null;
+
+        function renderBookshelf() {
+            const container = document.getElementById('shelf-container');
+            container.innerHTML = "";
+
+            const isMobile = window.innerWidth <= 768;
+            const booksPerShelf = isMobile ? 4 : 8;
+
+            let currentShelf = document.createElement('div');
+            currentShelf.className = 'shelf';
+            container.appendChild(currentShelf);
+
+            // Livro de Flashcards
+            const flashBook = document.createElement('div');
+            flashBook.className = "book book-flashcards";
+            flashBook.title = "Flashcards";
+            flashBook.innerHTML = `
+                <div class="book-spine-lines"></div>
+                <div class="book-symbol">🗂️</div>
+                <div class="book-spine-lines"></div>
+            `;
+            currentShelf.appendChild(flashBook);
+
+            let booksOnCurrentShelf = 1;
+
+            booksData.forEach((book, index) => {
+                if (booksOnCurrentShelf >= booksPerShelf) {
+                    currentShelf = document.createElement('div');
+                    currentShelf.className = 'shelf';
+                    container.appendChild(currentShelf);
+                    booksOnCurrentShelf = 0;
+                }
+
+                const bookDiv = document.createElement('div');
+                bookDiv.className = `book ${book.class}`;
+                bookDiv.onclick = () => playDriveAudio(book.id, book.sym, book.name, book.desc, bookDiv);
+                bookDiv.title = book.name;
+
+                bookDiv.innerHTML = `
+                    <div class="book-spine-lines"></div>
+                    <div class="book-symbol">${book.sym}</div>
+                    <div class="book-spine-lines"></div>
+                `;
+
+                currentShelf.appendChild(bookDiv);
+                booksOnCurrentShelf++;
+            });
+
+            document.querySelectorAll('.shelf').forEach(shelf => {
+                const wood = document.createElement('div'); wood.className = 'shelf-wood';
+                const shadow = document.createElement('div'); shadow.className = 'shelf-shadow';
+                shelf.appendChild(wood); shelf.appendChild(shadow);
+            });
+        }
+
+        function playDriveAudio(driveId, emoji, name, description, bookElement) {
+            if (activeBookElement) activeBookElement.classList.remove('active');
+            activeBookElement = bookElement;
+            bookElement.classList.add('active');
+
+            const iframe = document.getElementById('drive-player');
+            iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+
+            document.getElementById('player-current-symbol').innerText = emoji;
+            document.getElementById('player-track-title').innerText = name;
+            document.getElementById('player-track-desc').innerText = description;
+        }
+
+        function openBirthdayModal() { document.getElementById('birthday-modal').classList.add('open'); }
+        function closeBirthdayModal() { document.getElementById('birthday-modal').classList.remove('open'); }
+
+        window.addEventListener('resize', renderBookshelf);
+        window.onload = function() {
+            renderBookshelf();
+            // Carrega o primeiro áudio como padrão no iframe
+            playDriveAudio(booksData[0].id, booksData[0].sym, booksData[0].name, booksData[0].desc, null);
+        };
+    </script>
+</body>
+</html>
