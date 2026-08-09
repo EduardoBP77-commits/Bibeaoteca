@@ -309,6 +309,132 @@
             border: none;
         }
 
+        /* --- ESTILOS DOS FLASHCARDS EM 3D --- */
+        .flashcard-wrapper {
+            width: 100%;
+            max-width: 420px;
+            height: 230px;
+            perspective: 1000px;
+            margin: 10px auto;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #182232, #111827);
+            border: 2px solid var(--neon-green);
+            color: #cbd5e1;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #0d1e1f, #090f14);
+            border: 2px solid var(--gold);
+            color: #f8fafc;
+            transform: rotateY(180deg);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-front .card-badge { color: var(--neon-green); }
+        .card-back .card-badge { color: var(--gold); }
+
+        .card-text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .flashcard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .flash-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .flash-btn:hover {
+            border-color: var(--neon-green);
+            color: #fff;
+        }
+
+        .add-card-form {
+            background: rgba(255,255,255,0.02);
+            border: 1px dashed rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .add-card-form input {
+            background: #181d24;
+            border: 1px solid #2d3748;
+            padding: 8px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .add-card-form button {
+            background: var(--neon-green);
+            color: #090b0e;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* --- MODAIS --- */
         .modal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -377,6 +503,44 @@
         </div>
     </div>
 
+    <!-- MODAL DOS FLASHCARDS -->
+    <div class="modal" id="flashcard-modal">
+        <div class="modal-content">
+            <div style="text-align: center;">
+                <h3 style="font-family: 'Cinzel', serif; color: #f8fafc; font-size: 1.4rem;">Estudo por Flashcards</h3>
+                <p style="font-size: 0.8rem; color: #64748b; font-style: italic;">Toque no card para revelá-lo</p>
+            </div>
+            
+            <div class="flashcard-wrapper">
+                <div class="flashcard" id="active-flashcard" onclick="flipCard()">
+                    <div class="card-face card-front">
+                        <div class="card-badge">Frente (Pergunta)</div>
+                        <div class="card-text" id="card-front-text">Carregando...</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="card-badge">Verso (Resposta)</div>
+                        <div class="card-text" id="card-back-text">Carregando...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-nav">
+                <button class="flash-btn" onclick="prevCard()"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                <button class="flash-btn" onclick="deleteCurrentCard()" style="color:#ef4444;" title="Excluir este card"><i class="fa-solid fa-trash"></i></button>
+                <button class="flash-btn" onclick="nextCard()">Próximo <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="add-card-form">
+                <p style="font-size:0.75rem; font-family:'Cinzel', serif; color: var(--neon-green);">Criar Novo Flashcard</p>
+                <input type="text" id="new-front" placeholder="Pergunta">
+                <input type="text" id="new-back" placeholder="Resposta">
+                <button onclick="addFlashcard()">Adicionar ao Baralho</button>
+            </div>
+
+            <button class="close-modal-btn" onclick="closeFlashcardModal()">Focar nos Estudos</button>
+        </div>
+    </div>
+
     <!-- MODAL CARTA DE ANIVERSÁRIO -->
     <div class="modal" id="birthday-modal">
         <div class="modal-content">
@@ -433,6 +597,7 @@
             const flashBook = document.createElement('div');
             flashBook.className = "book book-flashcards";
             flashBook.title = "Flashcards";
+            flashBook.onclick = openFlashcardModal;
             flashBook.innerHTML = `
                 <div class="book-spine-lines"></div>
                 <div class="book-symbol">🗂️</div>
@@ -442,7 +607,7 @@
 
             let booksOnCurrentShelf = 1;
 
-            booksData.forEach((book, index) => {
+            booksData.forEach((book) => {
                 if (booksOnCurrentShelf >= booksPerShelf) {
                     currentShelf = document.createElement('div');
                     currentShelf.className = 'shelf';
@@ -475,7 +640,7 @@
         function playDriveAudio(driveId, emoji, name, description, bookElement) {
             if (activeBookElement) activeBookElement.classList.remove('active');
             activeBookElement = bookElement;
-            bookElement.classList.add('active');
+            if (bookElement) bookElement.classList.add('active');
 
             const iframe = document.getElementById('drive-player');
             iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
@@ -485,13 +650,107 @@
             document.getElementById('player-track-desc').innerText = description;
         }
 
+        /* --- LÓGICA DOS FLASHCARDS --- */
+        let defaultCards = [
+            { front: "Quem escreveu 'A Biblioteca da Meia-Noite'?", back: "Matt Haig" },
+            { front: "O que o relógio da biblioteca sempre marca?", back: "00:00 (Meia-noite)" },
+            { front: "Qual o nome da protagonista?", back: "Nora Seed" }
+        ];
+
+        let flashcards = JSON.parse(localStorage.getItem('study_flashcards')) || defaultCards;
+        let currentCardIndex = 0;
+
+        function openFlashcardModal() {
+            document.getElementById('flashcard-modal').classList.add('open');
+            currentCardIndex = 0;
+            resetCardFlip();
+            displayCard();
+        }
+
+        function closeFlashcardModal() {
+            document.getElementById('flashcard-modal').classList.remove('open');
+        }
+
+        function displayCard() {
+            const frontText = document.getElementById('card-front-text');
+            const backText = document.getElementById('card-back-text');
+
+            if (flashcards.length === 0) {
+                frontText.innerText = "Baralho Vazio!";
+                backText.innerText = "Crie novos cards na caixa abaixo!";
+                return;
+            }
+
+            frontText.innerText = flashcards[currentCardIndex].front;
+            backText.innerText = flashcards[currentCardIndex].back;
+        }
+
+        function flipCard() {
+            document.getElementById('active-flashcard').classList.toggle('flipped');
+        }
+
+        function resetCardFlip() {
+            document.getElementById('active-flashcard').classList.remove('flipped');
+        }
+
+        function nextCard() {
+            if (flashcards.length === 0) return;
+            resetCardFlip();
+            setTimeout(() => {
+                currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+                displayCard();
+            }, 150);
+        }
+
+        function prevCard() {
+            if (flashcards.length === 0) return;
+            resetCardFlip();
+            setTimeout(() => {
+                currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+                displayCard();
+            }, 150);
+        }
+
+        function addFlashcard() {
+            const frontInput = document.getElementById('new-front');
+            const backInput = document.getElementById('new-back');
+            const front = frontInput.value.trim();
+            const back = backInput.value.trim();
+
+            if (front === "" || back === "") return;
+
+            flashcards.push({ front, back });
+            localStorage.setItem('study_flashcards', JSON.stringify(flashcards));
+            
+            frontInput.value = "";
+            backInput.value = "";
+            
+            currentCardIndex = flashcards.length - 1;
+            resetCardFlip();
+            displayCard();
+        }
+
+        function deleteCurrentCard() {
+            if (flashcards.length === 0) return;
+            
+            flashcards.splice(currentCardIndex, 1);
+            localStorage.setItem('study_flashcards', JSON.stringify(flashcards));
+            
+            resetCardFlip();
+            setTimeout(() => {
+                if (currentCardIndex >= flashcards.length) {
+                    currentCardIndex = 0;
+                }
+                displayCard();
+            }, 150);
+        }
+
         function openBirthdayModal() { document.getElementById('birthday-modal').classList.add('open'); }
         function closeBirthdayModal() { document.getElementById('birthday-modal').classList.remove('open'); }
 
         window.addEventListener('resize', renderBookshelf);
         window.onload = function() {
             renderBookshelf();
-            // Carrega o primeiro áudio como padrão no iframe
             playDriveAudio(booksData[0].id, booksData[0].sym, booksData[0].name, booksData[0].desc, null);
         };
     </script>
